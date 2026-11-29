@@ -160,8 +160,8 @@
                 status: "Pending" // Menunggu review admin
             };
 
-            fetch(`${SUPABASE_URL}/data_aspirasi`, {
-                method: 'POST', headers: headersConfig, body: JSON.stringify(payload)
+            fetch(`${SUPABASE_URL}/rpc/simpan_aspirasi`, {
+                method: 'POST', headers: headersConfig, body: JSON.stringify({ p_payload: payload })
             }).then(response => {
                 if(response.ok) {
                     Swal.fire({ icon: 'success', title: 'Radar Berhasil!', text: 'Aspirasi telah diserap dan diteruskan ke Markas.', confirmButtonColor: '#03754c' })

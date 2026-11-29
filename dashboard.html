@@ -1295,10 +1295,10 @@
 
                     // Auto-Heal: Sync exact count to profile if different
                     if (jumlahBinaanAktual !== (Number(info.total_binaan) || 0)) {
-                        fetch(`${SUPABASE_URL}/master_kader?id_kader=eq.${encodedIdKader}`, {
-                            method: 'PATCH',
+                        fetch(`${SUPABASE_URL}/rpc/set_total_binaan`, {
+                            method: 'POST',
                             headers: headersConfig,
-                            body: JSON.stringify({ total_binaan: jumlahBinaanAktual })
+                            body: JSON.stringify({ p_id_kader: State.user.id_kader, p_total: jumlahBinaanAktual })
                         }).catch(err => console.warn("Auto-heal gagal:", err));
                     }
                     
@@ -1538,10 +1538,10 @@
                     is_reval: false
                 };
 
-                const res = await fetch(`${SUPABASE_URL}/submissions`, {
+                const res = await fetch(`${SUPABASE_URL}/rpc/simpan_submission`, {
                     method: 'POST',
                     headers: headersConfig,
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ p_payload: payload })
                 });
 
                 if (res.ok) {
@@ -1658,16 +1658,10 @@
                     }
                     
                     const poinBaru = State.saldoKonekta + (Number(eventData.points) || 0);
-                    await fetch(`${SUPABASE_URL}/master_kader?nik=eq.${encodeURIComponent(State.nik)}`, {
-                        method: 'PATCH',
-                        headers: headersConfig,
-                        body: JSON.stringify({ konekta_points: poinBaru })
-                    });
-
-                    await fetch(`${SUPABASE_URL}/konekta_history`, {
+                    await fetch(`${SUPABASE_URL}/rpc/simpan_history_konekta`, {
                         method: 'POST',
-                        headers: headersConfig, 
-                        body: JSON.stringify({
+                        headers: headersConfig,
+                        body: JSON.stringify({ p_payload: {
                             id: logId,
                             user_id: State.nik,
                             user_name: State.nama,
@@ -1675,7 +1669,13 @@
                             activity: `Hadir: ${eventData.name}`,
                             points: eventData.points,
                             event_date: eventData.date
-                        })
+                        } })
+                    });
+
+                    await fetch(`${SUPABASE_URL}/rpc/tambah_poin_kader`, {
+                        method: 'POST',
+                        headers: headersConfig,
+                        body: JSON.stringify({ p_nik: State.nik, p_konekta: Number(eventData.points) || 0 })
                     });
                     
                     histHp[eventId] = true; 

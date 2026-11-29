@@ -213,20 +213,15 @@
                     status: "Pending" 
                 };
 
-                const dbRes = await fetch(`${SUPABASE_URL}/log_perawatan`, { method: 'POST', headers: headersConfig, body: JSON.stringify(payload) });
+                const dbRes = await fetch(`${SUPABASE_URL}/rpc/simpan_perawatan`, { method: 'POST', headers: headersConfig, body: JSON.stringify({ p_payload: payload }) });
 
                 if (!dbRes.ok) throw new Error("Gagal menyimpan ke database.");
 
                 // 3. Naikkan status calon pemilih menjadi binaan setelah kunjungan pertama tercatat
                 if (payload.id_aktor) {
-                    await fetch(`${SUPABASE_URL}/master_pemilih?nik=eq.${encodeURIComponent(payload.id_aktor)}`, {
-                        method: 'PATCH', headers: headersConfig, body: JSON.stringify({ status_binaan: 'binaan' })
-                    });
-                    const hitung = await fetch(`${SUPABASE_URL}/master_pemilih?id_kader_pic=eq.${encodeURIComponent(kaderData.id_kader)}&status_binaan=eq.binaan&select=nik`, { headers: headersConfig });
-                    const daftar = await hitung.json();
-                    const jumlah = Array.isArray(daftar) ? daftar.length : 0;
-                    await fetch(`${SUPABASE_URL}/master_kader?id_kader=eq.${encodeURIComponent(kaderData.id_kader)}`, {
-                        method: 'PATCH', headers: headersConfig, body: JSON.stringify({ total_binaan: jumlah })
+                    await fetch(`${SUPABASE_URL}/rpc/perawatan_selesai`, {
+                        method: 'POST', headers: headersConfig,
+                        body: JSON.stringify({ p_nik_aktor: payload.id_aktor, p_id_kader: kaderData.id_kader })
                     });
                 }
 

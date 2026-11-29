@@ -265,7 +265,7 @@
             const hp = document.getElementById('log_hp').value;
 
             try {
-                const response = await fetch(`${SUPABASE_URL}/master_kader?nik=eq.${nik}&no_whatsapp=eq.${hp}&select=*`, { method: 'GET', headers: headersConfig });
+                const response = await fetch(`${SUPABASE_URL}/master_kader?nik=eq.${nik}&no_whatsapp=eq.${hp}&select=id_kader,nama,nik,domisili,no_whatsapp,total_binaan,saldo_poin,konekta_points,creative_balance,bank_name,bank_number`, { method: 'GET', headers: headersConfig });
                 if (!response.ok) throw new Error('Network response was not ok');
                 const data = await response.json();
                 
@@ -313,7 +313,7 @@
                 let domisiliFinal = kec === "LUAR SURABAYA" ? "LUAR SURABAYA" : `(${kec}) ${kel}`;
                 
                 // Cek Duplikasi
-                const cekRes = await fetch(`${SUPABASE_URL}/master_kader?or=(nik.eq.${nik},no_whatsapp.eq.${hp})&select=*`, { method: 'GET', headers: headersConfig });
+                const cekRes = await fetch(`${SUPABASE_URL}/master_kader?or=(nik.eq.${nik},no_whatsapp.eq.${hp})&select=nik,no_whatsapp`, { method: 'GET', headers: headersConfig });
                 if (!cekRes.ok) throw new Error('Database error');
                 const cekData = await cekRes.json();
                 

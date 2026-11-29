@@ -395,10 +395,10 @@
                     kategori_pemilih: "Tokoh Binaan"
                 };
 
-                const dbRes = await fetch(`${SUPABASE_URL}/master_pemilih`, {
+                const dbRes = await fetch(`${SUPABASE_URL}/rpc/simpan_pemilih`, {
                     method: 'POST',
-                    headers: { ...headersConfig, 'Prefer': 'return=minimal' },
-                    body: JSON.stringify(payloadTarget)
+                    headers: headersConfig,
+                    body: JSON.stringify({ p_items: [payloadTarget] })
                 });
 
                 if(!dbRes.ok) {

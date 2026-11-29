@@ -126,16 +126,21 @@
 
             if (tokenFromUrl) {
                 try {
-                    const res = await fetch(`${SUPABASE_URL}/rpc/verify_admin_token`, {
+                    const res = await fetch(`${SUPABASE_URL}/rpc/tukar_sesi_admin`, {
                         method: 'POST',
                         headers: headersConfig,
                         body: JSON.stringify({ p_token: tokenFromUrl })
                     });
                     const data = await res.json();
 
-                    if (data.valid) {
+                    if (data.success) {
+                        sessionStorage.setItem('lebah_admin_data', JSON.stringify({
+                            nama_admin: data.nama_admin,
+                            token: data.token
+                        }));
                         localStorage.setItem('lebah_admin_data', JSON.stringify({
-                            nama_admin: data.nama_admin
+                            nama_admin: data.nama_admin,
+                            token: data.token
                         }));
                         const newUrl = window.location.pathname;
                         window.history.replaceState({}, document.title, newUrl);
@@ -170,17 +175,18 @@
             const pass = document.getElementById('password').value;
 
             try {
-                const res = await fetch(`${SUPABASE_URL}/rpc/verify_admin_v2`, {
+                const res = await fetch(`${SUPABASE_URL}/rpc/login_dashboard`, {
                     method: 'POST',
                     headers: headersConfig,
                     body: JSON.stringify({ p_username: user, p_password: pass })
                 });
                 const data = await res.json();
-                if(data.length > 0) {
-                    localStorage.setItem('lebah_admin_data', JSON.stringify({ nama_admin: data[0].nama_admin }));
+                if(data.success) {
+                    sessionStorage.setItem('lebah_admin_data', JSON.stringify({ nama_admin: data.nama_admin, token: data.token }));
+                    localStorage.setItem('lebah_admin_data', JSON.stringify({ nama_admin: data.nama_admin, token: data.token }));
                     Swal.fire({ icon: 'success', title: 'Akses Diberikan', timer: 1000, showConfirmButton: false }).then(() => location.reload());
                 } else {
-                    Swal.fire('Akses Ditolak', 'Kredensial tidak valid.', 'error');
+                    Swal.fire('Akses Ditolak', (data && data.error) || 'Kredensial tidak valid.', 'error');
                 }
             } catch(e) {
                 Swal.fire('Error', 'Gagal koneksi server', 'error');
@@ -372,28 +378,26 @@
 
                     bodyData[statusCol] = statusTujuan;
                     if (kategori === 'perawatan') bodyData.poin = statusTujuan === 'Approved' ? POIN_PERAWATAN : 0;
-                    await fetch(`${SUPABASE_URL}/${table}?${idCol}=eq.${primaryKey}`, {
-                        method: 'PATCH', headers: { ...headersConfig, 'Prefer': 'return=minimal' }, body: JSON.stringify(bodyData)
+
+                    const tokenAdmin = (JSON.parse(sessionStorage.getItem('lebah_admin_data') || '{}').token)
+                                    || (JSON.parse(localStorage.getItem('lebah_admin_data') || '{}').token) || '';
+                    const validasiRes = await fetch(`${SUPABASE_URL}/rpc/admin_validasi`, {
+                        method: 'POST', headers: headersConfig,
+                        body: JSON.stringify({
+                            p_token: tokenAdmin,
+                            p_kategori: kategori,
+                            p_primary_key: String(primaryKey),
+                            p_status: statusTujuan,
+                            p_poin: (kategori === 'perawatan' && statusTujuan === 'Approved') ? POIN_PERAWATAN
+                                  : (kategori === 'pencairan' ? (poinDicairkan || 0) : 0)
+                        })
                     });
-
-                    // Kalkulasi otomatis master_kader
-                    if(statusTujuan === 'Approved') {
-                        const kaderRes = await fetch(`${SUPABASE_URL}/master_kader?id_kader=eq.${idKaderPemilik}&select=saldo_poin,total_binaan`, { headers: headersConfig });
-                        const kaderData = await kaderRes.json();
-                        
-                        if(kaderData.length > 0) {
-                            let { saldo_poin: newSaldo, total_binaan: newBinaan } = kaderData[0];
-                            let updates = {};
-                            
-                            if(kategori === 'aktor') updates = { total_binaan: (newBinaan || 0) + 1 };
-                            if(kategori === 'perawatan') updates = { saldo_poin: (newSaldo || 0) + POIN_PERAWATAN };
-                            if(kategori === 'pencairan') updates = { saldo_poin: (newSaldo || 0) - poinDicairkan };
-
-                            await fetch(`${SUPABASE_URL}/master_kader?id_kader=eq.${idKaderPemilik}`, {
-                                method: 'PATCH', headers: { ...headersConfig, 'Prefer': 'return=minimal' }, body: JSON.stringify(updates)
-                            });
-                        }
+                    const validasiHasil = await validasiRes.json();
+                    if (!validasiHasil || !validasiHasil.ok) {
+                        Swal.fire('Akses Ditolak', (validasiHasil && validasiHasil.pesan) || 'Sesi admin tidak valid. Silakan masuk ulang.', 'error');
+                        return;
                     }
+
                     Swal.fire({ icon: 'success', title: 'Tereksekusi!', showConfirmButton: false, timer: 1000 }).then(() => loadPendingData());
                 } catch(error) {
                     Swal.fire('Error', 'Gagal memproses validasi.', 'error');

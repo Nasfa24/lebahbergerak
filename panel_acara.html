@@ -223,15 +223,15 @@
             if (sudah.length) { tampilPesan(idAcara, `${k.nama} sudah tercatat hadir.`, false); return; }
             const poin = Number(ev.points) || 0;
             const total = Number(k.konekta_points || 0) + poin;
-            await fetch(`${SUPABASE_URL}/master_kader?nik=eq.${encodeURIComponent(nik)}`, {
-                method: "PATCH", headers, body: JSON.stringify({ konekta_points: total })
+            await fetch(`${SUPABASE_URL}/rpc/tambah_poin_kader`, {
+                method: "POST", headers, body: JSON.stringify({ p_nik: nik, p_konekta: poin })
             });
-            const simpan = await fetch(`${SUPABASE_URL}/konekta_history`, {
+            const simpan = await fetch(`${SUPABASE_URL}/rpc/simpan_history_konekta`, {
                 method: "POST", headers,
-                body: JSON.stringify({
+                body: JSON.stringify({ p_payload: {
                     id: logId, user_id: nik, user_name: k.nama, activity_id: idAcara,
                     activity: `Hadir: ${ev.name}`, points: poin, event_date: ev.date
-                })
+                } })
             });
             if (!simpan.ok) { tampilPesan(idAcara, "Gagal mencatat. Coba lagi.", false); return; }
             tampilPesan(idAcara, `${k.nama} tercatat hadir, ${poin} poin.`, true);
