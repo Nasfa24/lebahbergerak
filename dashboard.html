@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#03754c">
     <title>Lebah Bergerak - Dashboard</title>
     
@@ -34,7 +34,7 @@
             --danger: #ef4444;
             --info: #3b82f6;
             --success: #10b981;
-            --creative: #8b5cf6;
+            --creative: #FF9c08;
             --radius-xl: 24px;
             --radius-lg: 18px;
             --radius-md: 14px;
@@ -146,7 +146,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
         }
 
         .btn-sync:active {
@@ -165,7 +165,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
         }
 
         .btn-cache:active {
@@ -248,7 +248,7 @@
             margin-top: 8px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s ease;
         }
 
         .dash-id-chip:active {
@@ -439,7 +439,7 @@
             font-weight: 700;
             box-shadow: var(--shadow-sm);
             cursor: pointer;
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -457,10 +457,10 @@
             transition: transform 0.25s ease;
         }
 
-        .menu-btn:hover {
+@media (hover: hover) {         .menu-btn:hover {
             box-shadow: var(--shadow-md);
             border-color: #cbd5e1;
-        }
+        } }
 
         .menu-btn:active {
             transform: scale(0.96);
@@ -535,10 +535,10 @@
         }
 
         .creative-btn-secondary {
-            background: linear-gradient(135deg, #6d28d9, #9333ea);
+            background: linear-gradient(135deg, var(--secondary, #FF9c08), #e08a00);
             color: white;
             border: none;
-            box-shadow: 0 8px 18px -4px rgba(147, 51, 234, 0.35);
+            box-shadow: 0 8px 18px -4px rgba(237, 143, 3, 0.35);
         }
         .creative-btn-secondary i, .creative-btn-secondary .menu-subtext {
             color: rgba(255, 255, 255, 0.92);
@@ -559,7 +559,7 @@
             gap: 10px;
             margin-top: 16px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
@@ -584,7 +584,7 @@
             gap: 8px;
             margin-top: 24px;
             box-shadow: var(--shadow-sm);
-            transition: all 0.2s;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
         }
 
         .btn-logout-small:active {
@@ -668,7 +668,7 @@
             color: var(--text);
             outline: none;
             background: #f8fafc;
-            transition: all 0.2s;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
         }
 
         .form-input:focus {
@@ -711,7 +711,7 @@
             justify-content: center;
             cursor: pointer;
             color: var(--text-light);
-            transition: 0.2s;
+            transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;
             font-size: 16px;
         }
 
@@ -787,7 +787,30 @@
         .pwa-bar-btn:active {
             transform: scale(0.96);
         }
-    </style>
+    
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
 </head>
 <body>
 
@@ -832,7 +855,7 @@
                 <div>
                     <div class="dash-greeting" id="dash_salam">Selamat bertugas,</div>
                     <div class="dash-name" id="dash_nama">Memuat...</div>
-                    <div class="dash-id-chip" id="dash_id_wrap" onclick="salinIdKader()" title="Ketuk untuk menyalin ID Kader">
+                    <div class="dash-id-chip" id="dash_id_wrap" onclick="salinIdKader()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Ketuk untuk menyalin ID Kader">
                         <span id="dash_id"><i class="fa-solid fa-spinner fa-spin"></i></span>
                         <i class="fa-regular fa-copy" style="font-size: 11px; opacity: 0.8;"></i>
                     </div>
@@ -895,7 +918,7 @@
         </section>
 
         <!-- BANNER PENGINGAT NOMOR WHATSAPP (MUNCUL OTOMATIS JIKA WA KOSONG) -->
-        <div class="profile-alert" id="wa-alert-banner" onclick="window.location.href='lengkapi_wa.html'">
+        <div class="profile-alert" id="wa-alert-banner" onclick="window.location.href='lengkapi_wa.html'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
             <div class="profile-alert-left">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span>Nomor WhatsApp belum lengkap. Ketuk untuk melengkapi profil Anda.</span>
@@ -989,7 +1012,7 @@
                         <div id="info_minimal_cair" style="font-size: 11.5px; font-weight: 500; color: var(--text-light); margin-top: 2px;">Minimal penukaran 200 Poin Kerja</div>
                     </div>
                 </div>
-                <i class="fa-solid fa-chevron-right" style="font-size: 15px; color: var(--success);"></i>
+                <i class="fa-solid fa-chevron-right" style="font-size: 16px; color: var(--success);"></i>
             </button>
         </div>
 
@@ -1024,7 +1047,7 @@
     </main>
 
     <!-- MODAL: TAMPILKAN QR -->
-    <div id="modal-qr" class="modal-overlay" onclick="tutupModalJikaOverlay(event, 'modal-qr')">
+    <div id="modal-qr" class="modal-overlay" onclick="tutupModalJikaOverlay(event, 'modal-qr')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
         <div class="modal-box" style="text-align: center;">
             <button class="btn-close-modal" onclick="tutupModal('modal-qr')" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
             <h3 style="color: var(--primary); margin-bottom: 6px; font-weight: 800; font-size: 19px;">ID KONEKTOR SAYA</h3>
@@ -1054,7 +1077,7 @@
     </div>
 
     <!-- MODAL: QUICK SUBMIT KARYA -->
-    <div id="modal-kreatif" class="modal-overlay" onclick="tutupModalJikaOverlay(event, 'modal-kreatif')">
+    <div id="modal-kreatif" class="modal-overlay" onclick="tutupModalJikaOverlay(event, 'modal-kreatif')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
         <div class="modal-box">
             <button class="btn-close-modal" onclick="tutupModal('modal-kreatif')" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
             
@@ -1775,9 +1798,9 @@
                     html: `<p style="font-size:13.5px; color:#64748b;">Halo <b>${data.nama_admin || 'Admin'}</b>, pilih portal tujuan:</p>`,
                     input: 'select',
                     inputOptions: {
-                        'lebahbergerak': '🛡️ Admin Lebah Bergerak',
-                        'kreatif': '🎨 Admin Lebah Kreatif',
-                        'konekta': '📍 Admin Konekta (Game Master)'
+                        'lebahbergerak': '<i class="fa-solid fa-shield-halved"></i> Admin Lebah Bergerak',
+                        'kreatif': '<i class="fa-solid fa-palette"></i> Admin Lebah Kreatif',
+                        'konekta': '<i class="fa-solid fa-location-dot"></i> Admin Konekta (Game Master)'
                     },
                     inputPlaceholder: '-- Pilih Portal Tujuan --',
                     showCancelButton: true,

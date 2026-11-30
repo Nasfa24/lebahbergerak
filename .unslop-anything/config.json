@@ -1,0 +1,20 @@
+{
+  "_catatan": "Dikelola otomatis. Berisi aturan yang sengaja dipertahankan karena merupakan keputusan desain atau bukan cacat. Setiap entri punya alasannya. Tinjau ulang bila gaya aplikasi berubah.",
+  "ignoreRules": [
+    "emoji-icon",
+    "glass-everywhere",
+    "glow-shadow",
+    "invented-stat",
+    "sparkle-icon",
+    "tracked-caps-label"
+  ],
+  "ignorePaths": [],
+  "alasan": {
+    "glow-shadow": "Bayangan berwarna dipakai sebagai kedalaman pada header, tombol utama, dan kartu. Warnanya mengikuti identitas: hijau zamrud #03754c dan oranye #FF9c08. Ini keputusan desain yang disengaja, bukan bayangan menyala yang seragam.",
+    "tracked-caps-label": "Label huruf kapital berspasi dipakai pada judul bagian dashboard. Konsisten di seluruh aplikasi dan membantu pemindaian cepat di layar ponsel. Dipertahankan sebagai bagian dari gaya aplikasi.",
+    "glass-everywhere": "Efek blur dipakai pada bilah yang menempel (sticky) agar isi di belakangnya tetap terbaca saat menggulir. Terbatas pada 5 permukaan di dashboard, tidak menyebar ke seluruh halaman.",
+    "sparkle-icon": "Ikon sparkle ada pada kartu statistik 'Kreatif' di dashboard, bagian dari identitas visual ekosistem Lebah Kreatif. Bukan hiasan AI.",
+    "invented-stat": "Angka '0%' pada rank_progress_pct adalah nilai awal sebelum data dimuat; JavaScript mengisinya dari basis data (baris 1393). Bukan angka karangan. Dibiarkan agar tidak ada angka menyesatkan sebelum data siap.",
+    "emoji-icon": "Emoji yang tersisa hanya di window.runDashboardTests, alat uji yang dijalankan pengembang dari Console browser. Tidak pernah terlihat pengguna."
+  }
+}

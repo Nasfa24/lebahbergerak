@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Menyiapkan Dasbor - Lebah Bergerak</title>
     <link rel="icon" type="image/png" href="icons/favicon-32x32.png">
@@ -20,7 +20,18 @@
         .nama { font-weight: 800; color: var(--primary); }
         a.tombol { display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 22px; border-radius: 12px; }
         .gagal .ikon { background: rgba(220,53,69,0.1); color: #dc3545; }
-    </style>
+    
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
 </head>
 <body>
     <div class="kartu" id="kartu">

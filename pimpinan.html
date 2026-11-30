@@ -18,9 +18,9 @@
         .container { max-width: 1100px; margin: auto; padding: 20px; }
         
         #login-pimpinan { max-width: 420px; margin: 100px auto; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid #334155; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-        input { width: 100%; padding: 16px; margin-top: 15px; background: #0f172a; border: 1px solid #475569; color: white; border-radius: 12px; font-size: 15px; outline:none;}
+        input { width: 100%; padding: 16px; margin-top: 15px; background: #0f172a; border: 1px solid #475569; color: white; border-radius: 12px; font-size: 16px; outline:none;}
         input:focus { border-color: var(--gold); }
-        .btn-gold { background: var(--gold); color: #000; border: none; padding: 16px; width: 100%; border-radius: 12px; font-weight: 800; font-size: 16px; margin-top: 25px; cursor: pointer; transition: 0.2s;}
+        .btn-gold { background: var(--gold); color: #000; border: none; padding: 16px; width: 100%; border-radius: 12px; font-weight: 800; font-size: 16px; margin-top: 25px; cursor: pointer; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;}
         .btn-gold:active { transform: scale(0.97); }
         
         #main-pimpinan { display: none; }
@@ -34,7 +34,7 @@
         .stat-card h3 { margin: 0; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;}
         .stat-card h2 { margin: 15px 0 0; font-size: 36px; color: var(--gold); font-weight: 800; }
         
-        .btn-action-large { background: var(--primary); color: white; display: flex; justify-content:center; align-items:center; gap:10px; padding: 20px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 16px; border: none; transition: 0.2s; margin-bottom: 15px; cursor:pointer; width: 100%; letter-spacing: 1px;}
+        .btn-action-large { background: var(--primary); color: white; display: flex; justify-content:center; align-items:center; gap:10px; padding: 20px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 16px; border: none; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; margin-bottom: 15px; cursor:pointer; width: 100%; letter-spacing: 1px;}
         .btn-action-large:active { transform: scale(0.98); }
         
         .ai-terminal { background: #020617; border: 1px solid #334155; border-left: 8px solid var(--gold); border-radius: 16px; padding: 40px; margin-top: 30px; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); }
@@ -43,7 +43,36 @@
         
         .blink { animation: blinker 1s linear infinite; color: var(--gold); font-weight: bold; text-align: center; display: block;}
         @keyframes blinker { 50% { opacity: 0; } }
-    </style>
+    
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* label-terbaca: label untuk pembaca layar. Tidak terlihat di layar,
+           tetapi dibacakan sebagai nama kolom. */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0;
+                   margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+                   white-space: nowrap; border: 0; }
+</style>
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
@@ -52,8 +81,10 @@
 <div id="login-pimpinan">
     <i class="fa-solid fa-satellite-dish" style="font-size: 64px; color: var(--gold); margin-bottom: 25px;"></i>
     <h2 style="font-size: 26px; margin-bottom: 25px; font-weight: 800; color: var(--gold);">Otentikasi Sandi</h2>
-    <input type="text" id="userP" placeholder="ID Eksekutif">
-    <input type="password" id="passP" placeholder="Kode Akses">
+    <label for="userP" class="sr-only">ID Eksekutif</label>
+    <input type="text" id="userP" placeholder="ID Eksekutif" aria-label="ID Eksekutif">
+    <label for="passP" class="sr-only">Kode Akses</label>
+    <input type="password" id="passP" placeholder="Kode Akses" aria-label="Kode Akses">
     <button class="btn-gold" onclick="loginPimpinan()">BUKA WAR ROOM</button>
 </div>
 
@@ -109,7 +140,7 @@
             <i class="fa-solid fa-globe"></i> PUSAT KENDALI PETA SURABAYA
         </a>
 
-        <button onclick="logoutPimpinan()" style="background:none; border:1px solid #334155; color:#94a3b8; padding:20px; border-radius:16px; cursor:pointer; width:100%; font-size: 15px; margin-top: 20px; font-weight: 800; transition:0.2s;">
+        <button onclick="logoutPimpinan()" style="background:none; border:1px solid #334155; color:#94a3b8; padding:20px; border-radius:16px; cursor:pointer; width:100%; font-size: 16px; margin-top: 20px; font-weight: 800; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;">
             TUTUP KONEKSI
         </button>
     </div>

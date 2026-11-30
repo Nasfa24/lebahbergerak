@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lebah Bergerak - Input Target</title>
     
     <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -17,7 +17,7 @@
         body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; -webkit-tap-highlight-color: transparent; }
         
         .app-header { background-color: var(--primary); color: var(--accent); padding: 15px 20px; text-align: center; font-size: 18px; font-weight: 800; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(3, 117, 76, 0.2); display: flex; justify-content: space-between; align-items: center; }
-        .btn-back { color: #ffffff; font-size: 14px; cursor: pointer; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: background 0.2s; }
+        .btn-back { color: #ffffff; font-size: 14px; cursor: pointer; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: background 0.2s ease; }
         .btn-back:active { background: rgba(255,255,255,0.3); }
         
         .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
@@ -31,32 +31,55 @@
         .col-flex { flex: 1; }
         
         label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-        input, select { width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 15px; background-color: #f9fafb; transition: 0.3s; color: var(--text); }
+        input, select { width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; background-color: #f9fafb; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; color: var(--text); }
         input:focus, select:focus { outline: none; border-color: var(--primary); background-color: #ffffff; box-shadow: 0 0 0 4px rgba(3, 117, 76, 0.1); }
         .input-locked { background-color: #f3f4f6 !important; color: #9ca3af; border-color: #e5e7eb !important; font-weight: 600; cursor: not-allowed; }
         
-        .btn-action { width: 100%; padding: 16px; border: none; border-radius: 14px; font-weight: 800; font-size: 15px; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px; cursor: pointer; transition: 0.2s; }
+        .btn-action { width: 100%; padding: 16px; border: none; border-radius: 14px; font-weight: 800; font-size: 15px; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px; cursor: pointer; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; }
         .btn-action:active { transform: scale(0.97); }
         
         .btn-gps { background-color: var(--secondary); box-shadow: 0 4px 10px rgba(255, 156, 8, 0.3); }
         .btn-gps.success { background-color: #10b981; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); }
         .btn-camera { background-color: #1f2937; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(31, 41, 55, 0.3); }
-        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 10px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: 0.2s; }
+        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 10px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; }
         .btn-submit:active { transform: scale(0.97); }
         .btn-submit:disabled { background-color: #9ca3af; cursor: not-allowed; box-shadow: none; transform: none; color: #f3f4f6;}
         
-        .upload-box { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 20px; text-align: center; background: #f8fafc; transition: 0.3s; margin-bottom: 10px; }
+        .upload-box { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 20px; text-align: center; background: #f8fafc; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; margin-bottom: 10px; }
         .upload-box.has-file { border-color: #10b981; background: #ecfdf5; }
         .upload-box i { font-size: 32px; color: #94a3b8; margin-bottom: 10px; }
         .upload-box.has-file i { color: #10b981; }
         .upload-text { font-size: 13px; font-weight: 600; color: var(--text-light); }
         .upload-box.has-file .upload-text { color: #047857; }
-    </style>
+    
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
 </head>
 <body>
 
     <div class="app-header">
-        <div class="btn-back" onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
+        <div class="btn-back" onclick="window.location.href='dashboard.html'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
         <div>INPUT TARGET</div>
         <div style="width: 85px;"></div> 
     </div>
@@ -78,19 +101,19 @@
                 <div class="section-title"><i class="fa-solid fa-id-card"></i> Identitas Tokoh</div>
                 
                 <div class="form-group">
-                    <label>ID Kader Penginput</label>
+                    <label for="id_kader_pic">ID Kader Penginput</label>
                     <input type="text" id="id_kader_pic" name="id_kader_pic" class="input-locked" readonly>
                 </div>
                 <div class="form-group">
-                    <label>NIK Aktor Binaan (16 Digit)</label>
+                    <label for="nik_aktor">NIK Aktor Binaan (16 Digit)</label>
                     <input type="number" id="nik_aktor" name="nik_aktor" required placeholder="Wajib diisi dengan benar">
                 </div>
                 <div class="form-group">
-                    <label>Nama Lengkap</label>
+                    <label for="nama_aktor">Nama Lengkap</label>
                     <input type="text" id="nama_aktor" name="nama_aktor" required placeholder="Sesuai KTP / Nama Panggilan" autocapitalize="characters" autocomplete="name" style="text-transform: uppercase;" oninput="this.value=this.value.toUpperCase()">
                 </div>
                 <div class="form-group">
-                    <label>No. WhatsApp</label>
+                    <label for="no_hp_aktor">No. WhatsApp</label>
                     <input type="number" id="no_hp_aktor" name="no_hp_aktor" required placeholder="Contoh: 08123456789">
                 </div>
             </div>
@@ -100,30 +123,30 @@
                 <div class="section-title"><i class="fa-solid fa-map-location-dot"></i> Pemetaan Wilayah</div>
                 
                 <div class="form-group">
-                    <label>Alamat Jalan / Blok</label>
+                    <label for="alamat_lengkap">Alamat Jalan / Blok</label>
                     <input type="text" id="alamat_lengkap" name="alamat_lengkap" required placeholder="Contoh: Jl. Diponegoro No. 16">
                 </div>
 
                 <div class="row-flex">
                     <div class="col-flex form-group">
-                        <label>RT (3 Digit)</label>
+                        <label for="rt">RT (3 Digit)</label>
                         <input type="text" id="rt" name="rt" required placeholder="003" maxlength="3" onblur="formatRTRW(this)" pattern="\d+">
                     </div>
                     <div class="col-flex form-group">
-                        <label>RW (3 Digit)</label>
+                        <label for="rw">RW (3 Digit)</label>
                         <input type="text" id="rw" name="rw" required placeholder="004" maxlength="3" onblur="formatRTRW(this)" pattern="\d+">
                     </div>
                 </div>
 
                 <div class="row-flex">
                     <div class="col-flex form-group">
-                        <label>Kecamatan</label>
+                        <label for="kecamatan">Kecamatan</label>
                         <select id="kecamatan" name="kecamatan" required onchange="updateKelurahan()">
                             <option value="">-- Pilih --</option>
                         </select>
                     </div>
                     <div class="col-flex form-group">
-                        <label>Kelurahan</label>
+                        <label for="kelurahan">Kelurahan</label>
                         <select id="kelurahan" name="kelurahan" required>
                             <option value="">-- Tunggu Kec. --</option>
                         </select>
@@ -136,13 +159,13 @@
                 <div class="section-title"><i class="fa-solid fa-mosque"></i> Kekuatan & Afiliasi</div>
                 
                 <div class="form-group">
-                    <label>Nama Institusi/Majelis/Komunitas</label>
+                    <label for="nama_institusi">Nama Institusi/Majelis/Komunitas</label>
                     <input type="text" id="nama_institusi" name="nama_institusi" required placeholder="Misal: Musholla Al-Ikhlas" autocapitalize="characters" style="text-transform: uppercase;" oninput="this.value=this.value.toUpperCase()">
                 </div>
 
                 <div class="row-flex">
                     <div class="col-flex form-group">
-                        <label>Frekuensi</label>
+                        <label for="jenis_rutinan">Frekuensi</label>
                         <select id="jenis_rutinan" name="jenis_rutinan" required>
                             <option value="">-- Pilih --</option>
                             <option value="Mingguan">Mingguan</option>
@@ -151,7 +174,7 @@
                         </select>
                     </div>
                     <div class="col-flex form-group">
-                        <label>Hari Kegiatan</label>
+                        <label for="hari_rutinan">Hari Kegiatan</label>
                         <select id="hari_rutinan" name="hari_rutinan" required>
                             <option value="">-- Pilih Hari --</option>
                             <option value="Senin">Senin</option>
@@ -167,7 +190,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Estimasi Jamaah / Anggota</label>
+                    <label for="estimasi_jamaah">Estimasi Jamaah / Anggota</label>
                     <select id="estimasi_jamaah" name="estimasi_jamaah" required>
                         <option value="">-- Pilih Kapasitas Massa --</option>
                         <option value="> 200">> 200 Anggota (Grade A)</option>
@@ -183,7 +206,7 @@
                 <div class="section-title"><i class="fa-solid fa-shield-check"></i> Validasi Bukti</div>
                 
                 <div class="form-group">
-                    <label>Titik Koordinat (Wajib di Lokasi)</label>
+                    <label for="koordinat_gps">Titik Koordinat (Wajib di Lokasi)</label>
                     <input type="text" id="koordinat_gps" name="koordinat_gps" readonly class="input-locked" placeholder="Tekan tombol GPS di bawah">
                     <button type="button" class="btn-action btn-gps" id="btn_gps_action" onclick="getGPS()">
                         <i class="fa-solid fa-location-crosshairs"></i> Deteksi Lokasi Sekarang
@@ -191,10 +214,10 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Foto Bersama Tokoh (Wajib)</label>
+                    <label for="foto_upload">Foto Bersama Tokoh (Wajib)</label>
                     <input type="file" id="foto_upload" accept="image/*" capture="environment" style="display: none;" onchange="previewFoto()">
                     
-                    <div class="upload-box" id="ui_upload_box" onclick="document.getElementById('foto_upload').click()">
+                    <div class="upload-box" id="ui_upload_box" onclick="document.getElementById('foto_upload').click()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                         <i class="fa-solid fa-cloud-arrow-up" id="ui_upload_icon"></i>
                         <div class="upload-text" id="ui_upload_text">Ketuk untuk Membuka Kamera</div>
                     </div>

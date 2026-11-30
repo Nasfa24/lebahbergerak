@@ -34,25 +34,25 @@
         </div>
 
         <div class="form-group">
-            <label>Sumber Aspirasi:</label>
+            <label for="sumber_aspirasi">Sumber Aspirasi:</label>
             <select id="sumber_aspirasi" onchange="toggleNamaWarga()">
-                <option value="warga_umum" style="font-weight:bold; color:#03754c;">🌐 Warga Umum / Non-Binaan</option>
+                <option value="warga_umum" style="font-weight:bold; color:#03754c;"><i class="fa-solid fa-globe" aria-hidden="true"></i> Warga Umum / Non-Binaan</option>
             </select>
         </div>
 
         <div class="form-group" id="box_nama_warga">
-            <label>Nama Warga / Lokasi Laporan:</label>
+            <label for="nama_warga">Nama Warga / Lokasi Laporan:</label>
             <input type="text" id="nama_warga" placeholder="Contoh: Pak RT 4 / Pasar Rungkut">
         </div>
 
         <div class="form-group">
-            <label>Tulis Keluhan / Curhatan (Gunakan bahasa bebas):</label>
+            <label for="teks_aspirasi">Tulis Keluhan / Curhatan (Gunakan bahasa bebas):</label>
             <textarea id="teks_aspirasi" rows="4" placeholder="Ketik persis seperti yang diucapkan warga..."></textarea>
         </div>
 
         <div class="form-group">
             <button type="button" class="btn-gps" onclick="ambilGPS()"><i class="fa-solid fa-location-crosshairs"></i> Ambil Titik Koordinat</button>
-            <div id="gps_status" class="gps-status">GPS Belum Terkunci ❌</div>
+            <div id="gps_status" class="gps-status" role="status" aria-live="polite">GPS Belum Terkunci <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></div>
             <input type="hidden" id="gps_koordinat">
         </div>
 
@@ -119,7 +119,7 @@
                     (position) => {
                         Swal.close();
                         document.getElementById('gps_koordinat').value = position.coords.latitude + ", " + position.coords.longitude;
-                        document.getElementById('gps_status').innerHTML = "GPS Terkunci ✅";
+                        document.getElementById('gps_status').innerHTML = "GPS Terkunci <i class=\"fa-solid fa-circle-check\" aria-hidden=\"true\"></i>";
                         document.getElementById('gps_status').style.color = "#198754";
                     },
                     (error) => { Swal.fire("Gagal", "Nyalakan GPS Anda dan berikan izin lokasi.", "error"); },

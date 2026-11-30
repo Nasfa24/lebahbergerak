@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Akun Medsos</title>
 <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,23 +21,46 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px;-webkit-tap-high
 .card h3{color:var(--primary);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e5e7eb;display:flex;align-items:center;gap:8px;}
 .fg{margin-bottom:16px;}
 label{display:block;font-weight:700;color:#374151;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
-input, select{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;font-weight:600;background:#f9fafb;transition:0.2s;color:#111;}
+input, select{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:10px;font-size: 16px;font-weight:600;background:#f9fafb;transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;color:#111;}
 input:focus,select:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(3,117,76,0.1);}
 input:disabled, select:disabled{background:#f3f4f6;color:#6b7280;cursor:not-allowed;}
 .input-prefix{position:relative;}
-.input-prefix span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;font-weight:700;font-size:15px;pointer-events:none;}
+.input-prefix span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;font-weight:700;font-size: 16px;pointer-events:none;}
 .input-prefix input{padding-left:34px;}
 .hint{font-size:11px;color:#6b7280;margin-top:6px;line-height:1.5;font-weight:600;}
 .hint code{background:#f3f4f6;padding:2px 6px;border-radius:4px;color:#03754c;font-weight:700;}
 .hint .good{color:#10b981;font-weight:700;}
 .hint .bad{color:#ef4444;font-weight:700;}
-.btn-submit{width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;box-shadow:0 6px 16px rgba(3,117,76,0.3);transition:0.2s;}
+.btn-submit{width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;box-shadow:0 6px 16px rgba(3,117,76,0.3);transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;}
 .btn-submit:active{transform:scale(0.97);}
 .btn-submit:disabled{background:#9ca3af;cursor:not-allowed;box-shadow:none;}
 .status-badge{display:inline-block;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;text-transform:uppercase;}
 .status-none{background:#fef3c7;color:#92400e;}
 .status-ok{background:#d1fae5;color:#065f46;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
 </style>
 </head>
 <body>
@@ -58,12 +81,12 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-solid fa-user"></i> Data Kader</h3>
 <div class="fg">
-<label>NIK (16 digit)</label>
+<label for="nik">NIK (16 digit)</label>
 <input type="text" inputmode="numeric" maxlength="16" id="nik" placeholder="3578xxxxxxxxxxxx" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
 <div class="hint">Otomatis dari data login Anda</div>
 </div>
 <div class="fg">
-<label>Nama Lengkap</label>
+<label for="nama">Nama Lengkap</label>
 <input type="text" id="nama" placeholder="Sesuai KTP" oninput="this.value=this.value.toUpperCase()">
 </div>
 <div class="fg">
@@ -75,13 +98,13 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-solid fa-map-location-dot"></i> Wilayah</h3>
 <div class="fg">
-<label>Kecamatan</label>
+<label for="kecamatan">Kecamatan</label>
 <select id="kecamatan" onchange="populateKelurahan()">
 <option value="">-- Pilih Kecamatan --</option>
 </select>
 </div>
 <div class="fg">
-<label>Kelurahan</label>
+<label for="kelurahan">Kelurahan</label>
 <select id="kelurahan">
 <option value="">-- Pilih Kecamatan dulu --</option>
 </select>
@@ -91,7 +114,7 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-brands fa-instagram"></i> Instagram</h3>
 <div class="fg">
-<label>Username Instagram (tanpa @)</label>
+<label for="instagram">Username Instagram (tanpa @)</label>
 <div class="input-prefix"><span>@</span><input type="text" id="instagram" placeholder="username_ig" oninput="this.value=this.value.replace(/[^a-zA-Z0-9._]/g,'').toLowerCase()"></div>
 <div class="hint">
 <span class="good">✓ Benar:</span> <code>mas_uuth</code>, <code>budi.santoso</code>, <code>pkb_sby</code><br>
@@ -103,7 +126,7 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-brands fa-tiktok"></i> TikTok</h3>
 <div class="fg">
-<label>Username TikTok (tanpa @)</label>
+<label for="tiktok">Username TikTok (tanpa @)</label>
 <div class="input-prefix"><span>@</span><input type="text" id="tiktok" placeholder="username_tiktok" oninput="this.value=this.value.replace(/[^a-zA-Z0-9._]/g,'').toLowerCase()"></div>
 <div class="hint">
 <span class="good">✓ Benar:</span> <code>mas_uuth</code>, <code>budi_santoso</code>, <code>pkb.sby</code><br>
@@ -115,7 +138,7 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-brands fa-facebook"></i> Facebook</h3>
 <div class="fg">
-<label>Username atau Link Profil Facebook</label>
+<label for="facebook">Username atau Link Profil Facebook</label>
 <input type="text" id="facebook" placeholder="username atau https://facebook.com/username" oninput="this.value=this.value.trim()">
 <div class="hint">
 <span class="good">✓ Benar:</span> <code>mas.uuth</code>, <code>budi.santoso.7</code>, atau <code>https://facebook.com/mas.uuth</code><br>
@@ -127,7 +150,7 @@ Daftarkan akun medsos Anda (Instagram, TikTok, Facebook) supaya aktivitas koment
 <div class="card">
 <h3><i class="fa-brands fa-youtube"></i> YouTube</h3>
 <div class="fg">
-<label>Nama Channel YouTube</label>
+<label for="youtube">Nama Channel YouTube</label>
 <input type="text" id="youtube" placeholder="@namachannel atau https://youtube.com/@namachannel" oninput="this.value=this.value.trim()">
 <div class="hint">
 <span class="good">✓ Benar:</span> <code>@mas_uuth</code> atau <code>https://youtube.com/@mas_uuth</code><br>

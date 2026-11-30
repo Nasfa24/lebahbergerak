@@ -13,7 +13,7 @@
         .header { background-color: #03754c; color: #fff212; padding: 18px; text-align: center; font-weight: 800; font-size: 18px; position: sticky; top: 0; box-shadow: 0 4px 12px rgba(3, 117, 76, 0.2); }
         .container { padding: 20px 15px; max-width: 500px; margin: auto; }
         
-        .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-left: 6px solid #FF9c08; display: flex; justify-content: space-between; align-items: center; transition: 0.2s;}
+        .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-left: 6px solid #FF9c08; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;}
         .card:active { transform: scale(0.98); }
         .nama-aktor { font-weight: 800; font-size: 16px; color: #1f2937; text-transform: uppercase; margin-bottom:4px;}
         .institusi { font-size: 13px; color: #6b7280; font-weight: 600;}
@@ -25,7 +25,18 @@
         
         .back-btn { display: block; text-align: center; margin-top: 25px; color: #03754c; text-decoration: none; font-weight: 700; background: #e5e7eb; padding: 15px; border-radius: 12px; }
         .shimmer { text-align:center; padding: 40px; color: #6b7280; font-weight: 600; font-size: 14px;}
-    </style>
+    
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>

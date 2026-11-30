@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lebah Bergerak - Leaderboard</title>
     
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -45,13 +45,24 @@
         .rank-sub { font-size: 11px; color: #777; margin-top: 3px; line-height: 1.4; }
         .rank-me { outline: 2px solid var(--pkb-orange); }
         .badge-anda { display: inline-block; background: var(--pkb-orange); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 8px; margin-left: 6px; vertical-align: middle; }
-    </style>
+    
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <div class="app-header">
-        <div class="btn-back" onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
+        <div class="btn-back" onclick="window.location.href='dashboard.html'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
         <div style="width: 80px;"></div>
     </div>
 

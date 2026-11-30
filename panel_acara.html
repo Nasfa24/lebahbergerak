@@ -170,7 +170,7 @@
         kotak.style.display = "block";
         kotak.innerHTML = `
             <div id="pembaca"></div>
-            <input type="text" inputmode="numeric" id="nik-manual-${idAcara}" placeholder="Atau ketik NIK kader" maxlength="16">
+            <input type="text" inputmode="numeric" id="nik-manual-${idAcara}" aria-label="Nomor NIK kader" placeholder="Atau ketik NIK kader" maxlength="16">
             <button class="tombol utama" onclick="catatDariInput('${idAcara}')">Catat kehadiran</button>
             <p class="pesan" id="pesan-${idAcara}"></p>
         `;

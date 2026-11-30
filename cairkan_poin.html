@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lebah Bergerak - Cairkan Poin</title>
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -28,13 +28,13 @@
         .breakdown-item strong { font-size: 18px; color: var(--primary); font-weight: 800; }
         .form-group { margin-bottom: 18px; }
         label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-        input, select, textarea { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 15px; background-color: #f9fafb; transition: 0.3s; color: var(--text); font-family: inherit; }
+        input, select, textarea { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; background-color: #f9fafb; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; color: var(--text); font-family: inherit; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background-color: #ffffff; box-shadow: 0 0 0 4px rgba(3, 117, 76, 0.1); }
         .rupiah-preview { background: linear-gradient(135deg, #03754c, #025939); color: white; padding: 18px 20px; border-radius: 16px; margin-bottom: 18px; text-align: center; box-shadow: 0 6px 16px rgba(3, 117, 76, 0.25); }
         .rupiah-preview small { font-size: 11px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
         .rupiah-preview h2 { font-size: 32px; margin: 6px 0 0; font-weight: 800; color: var(--accent); }
         .info-box { background: #EFF6FF; border-left: 4px solid #3b82f6; padding: 12px 14px; border-radius: 8px; font-size: 12px; color: #1e40af; font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
-        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 10px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap:10px; }
+        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 10px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; display: flex; justify-content: center; align-items: center; gap:10px; }
         .btn-submit:active { transform: scale(0.97); }
         .btn-submit:disabled { background-color: #9ca3af; cursor: not-allowed; box-shadow: none; transform: none; color: #f3f4f6;}
         .rincian-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 16px 16px 8px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
@@ -52,11 +52,34 @@
         .cara-body { padding: 0 16px 14px; }
         .cara-item { font-size: 12px; color: #374151; font-weight: 600; line-height: 1.6; padding: 8px 0; border-top: 1px solid #f3f4f6; }
         .cara-item b { color: #03754c; display: block; font-size: 12px; }
-    </style>
+    
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
 </head>
 <body>
     <div class="app-header">
-        <div class="btn-back" onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
+        <div class="btn-back" onclick="window.location.href='dashboard.html'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
         <div>TARIK POIN</div>
         <div style="width: 85px;"></div>
     </div>
@@ -123,7 +146,7 @@
             </div>
 
             <div class="cara-card">
-                <div class="cara-head" onclick="toggleCara()">
+                <div class="cara-head" onclick="toggleCara()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                     <span><i class="fa-solid fa-seedling"></i> Cara Mengumpulkan Poin</span>
                     <i class="fa-solid fa-chevron-down" id="cara_icon"></i>
                 </div>
@@ -141,7 +164,7 @@
 
             <form id="formWithdraw">
                 <div class="form-group">
-                    <label>Jumlah Poin yang Dicairkan</label>
+                    <label for="poin_dicairkan">Jumlah Poin yang Dicairkan</label>
                     <input type="number" id="poin_dicairkan" required placeholder="Contoh: 200" min="200" max="600" step="10" oninput="hitungRupiah()">
                 </div>
 
@@ -151,7 +174,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Metode Pencairan</label>
+                    <label for="metode_bayar">Metode Pencairan</label>
                     <select id="metode_bayar" required onchange="toggleMetode()">
                         <option value="">-- Pilih Metode --</option>
                         <option value="transfer">Transfer Bank / E-Wallet</option>
@@ -161,22 +184,22 @@
 
                 <div id="box-transfer" style="display:none;">
                     <div class="form-group">
-                        <label>Nama Bank / E-Wallet</label>
+                        <label for="bank_name">Nama Bank / E-Wallet</label>
                         <input type="text" id="bank_name" placeholder="Contoh: Bank BCA / Dana">
                     </div>
                     <div class="form-group">
-                        <label>Nomor Rekening / No. HP E-Wallet</label>
+                        <label for="bank_number">Nomor Rekening / No. HP E-Wallet</label>
                         <input type="text" inputmode="numeric" id="bank_number" placeholder="Nomor tujuan">
                     </div>
                     <div class="form-group">
-                        <label>Nama Pemilik Rekening</label>
+                        <label for="bank_holder">Nama Pemilik Rekening</label>
                         <input type="text" id="bank_holder" placeholder="Sesuai buku tabungan / aplikasi">
                     </div>
                 </div>
 
                 <div id="box-cash" style="display:none;">
                     <div class="form-group">
-                        <label>Alamat Lengkap (Untuk Konfirmasi Admin)</label>
+                        <label for="alamat">Alamat Lengkap (Untuk Konfirmasi Admin)</label>
                         <textarea id="alamat" rows="3" placeholder="Alamat tempat tinggal Anda"></textarea>
                     </div>
                 </div>

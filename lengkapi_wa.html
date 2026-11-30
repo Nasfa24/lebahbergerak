@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lengkapi No WA Pemilih</title>
 <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -35,6 +35,18 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px;-webkit-tap-high
 .empty-state{text-align:center;padding:60px 20px;color:#6b7280;}
 .empty-state i{font-size:48px;color:#cbd5e1;margin-bottom:15px;display:block;}
 .loading{text-align:center;padding:40px;color:var(--primary);font-weight:700;}
+
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
 </style>
 </head>
 <body>
@@ -54,15 +66,15 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px;-webkit-tap-high
 </div>
 
 <div class="search-box">
-<input type="text" id="search-input" placeholder="Cari nama / NIK / alamat..." oninput="debounceSearch()">
+<input type="text" id="search-input" aria-label="Cari nama, NIK, atau alamat" placeholder="Cari nama / NIK / alamat..." oninput="debounceSearch()">
 <button class="btn-search" onclick="cariPemilih()"><i class="fa-solid fa-search"></i></button>
 </div>
 
 <div class="filter-row">
-<select id="filter-kecamatan" onchange="cariPemilih()">
+<select id="filter-kecamatan" aria-label="Saring menurut kecamatan" onchange="cariPemilih()">
 <option value="">Semua Kecamatan</option>
 </select>
-<select id="filter-kelurahan" onchange="cariPemilih()">
+<select id="filter-kelurahan" aria-label="Saring menurut kelurahan" onchange="cariPemilih()">
 <option value="">Semua Kelurahan</option>
 </select>
 </div>

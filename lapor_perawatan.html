@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lebah Bergerak - Lapor Perawatan</title>
     
     <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -17,7 +17,7 @@
         body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; -webkit-tap-highlight-color: transparent; }
         
         .app-header { background-color: var(--primary); color: var(--accent); padding: 15px 20px; text-align: center; font-size: 18px; font-weight: 800; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(3, 117, 76, 0.2); display: flex; justify-content: space-between; align-items: center; }
-        .btn-back { color: #ffffff; font-size: 14px; cursor: pointer; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: background 0.2s; }
+        .btn-back { color: #ffffff; font-size: 14px; cursor: pointer; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: background 0.2s ease; }
         .btn-back:active { background: rgba(255,255,255,0.3); }
         
         .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
@@ -25,26 +25,49 @@
         .form-card { background-color: var(--surface); border-radius: 24px; padding: 30px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #f3f4f6; }
         .form-group { margin-bottom: 20px; }
         label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-        select { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 15px; background-color: #f9fafb; transition: 0.3s; color: var(--text); }
+        select { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 16px; background-color: #f9fafb; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; color: var(--text); }
         select:focus { outline: none; border-color: var(--primary); background-color: #ffffff; box-shadow: 0 0 0 4px rgba(3, 117, 76, 0.1); }
         
-        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 15px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: 0.2s; }
+        .btn-submit { background-color: var(--primary); color: var(--accent); font-size: 16px; padding: 18px; width: 100%; border: none; border-radius: 16px; font-weight: 800; margin-top: 15px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 20px rgba(3, 117, 76, 0.3); letter-spacing: 1px; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; }
         .btn-submit:active { transform: scale(0.97); }
         .btn-submit:disabled { background-color: #9ca3af; cursor: not-allowed; box-shadow: none; transform: none; color: #f3f4f6;}
         
-        .upload-box { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 30px 20px; text-align: center; background: #f8fafc; transition: 0.3s; cursor: pointer; }
+        .upload-box { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 30px 20px; text-align: center; background: #f8fafc; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease; cursor: pointer; }
         .upload-box:active { background: #f1f5f9; }
         .upload-box.has-file { border-color: #10b981; background: #ecfdf5; }
-        .upload-box i { font-size: 40px; color: #94a3b8; margin-bottom: 12px; transition: 0.3s;}
+        .upload-box i { font-size: 40px; color: #94a3b8; margin-bottom: 12px; transition: background 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.2s ease, outline 0.2s ease, outline-offset 0.2s ease, transform 0.2s ease;}
         .upload-box.has-file i { color: #10b981; }
         .upload-text { font-size: 14px; font-weight: 700; color: var(--text-light); }
         .upload-box.has-file .upload-text { color: #047857; }
-    </style>
+    
+        /* fokus-keyboard-visible: penanda fokus untuk pengguna keyboard.
+           Aturan di atas menghapus outline bawaan; ini mengembalikannya
+           agar kolom yang sedang aktif terlihat jelas. Hanya muncul saat
+           navigasi dengan Tab, jadi tampilan pengguna mouse tidak berubah. */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+        [onclick]:focus-visible {
+            outline: 3px solid var(--primary, var(--gold, #03754c));
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* hormati-kurangi-gerak: patuhi setelan sistem pengguna yang meminta
+           gerakan diminimalkan (mis. karena sensitif terhadap animasi). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+</style>
 </head>
 <body>
 
     <div class="app-header">
-        <div class="btn-back" onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
+        <div class="btn-back" onclick="window.location.href='dashboard.html'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
         <div>PERAWATAN</div>
         <div style="width: 85px;"></div> 
     </div>
@@ -61,7 +84,7 @@
             
             <form id="formPerawatan">
                 <div class="form-group">
-                    <label>Pilih Tokoh Binaan</label>
+                    <label for="pilih_aktor">Pilih Tokoh Binaan</label>
                     <select id="pilih_aktor" name="id_aktor">
                         <option value="">-- Menarik Data dari Pusat... --</option>
                     </select>
@@ -69,7 +92,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Jenis Kegiatan / Bantuan</label>
+                    <label for="jenis_perawatan">Jenis Kegiatan / Bantuan</label>
                     <select id="jenis_perawatan" name="jenis_perawatan" required>
                         <option value="">-- Pilih Jenis Kegiatan --</option>
                         <option value="Silaturahmi Rutin">Silaturahmi Rutin / Sapa Warga</option>
@@ -81,9 +104,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Foto Bukti Kegiatan (Wajib)</label>
+                    <label for="foto_rawat_upload">Foto Bukti Kegiatan (Wajib)</label>
                     <input type="file" id="foto_rawat_upload" accept="image/*" capture="environment" style="display: none;" onchange="previewFoto()">
-                    <div class="upload-box" id="ui_upload_box" onclick="document.getElementById('foto_rawat_upload').click()">
+                    <div class="upload-box" id="ui_upload_box" onclick="document.getElementById('foto_rawat_upload').click()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                         <i class="fa-solid fa-camera-retro" id="ui_upload_icon"></i>
                         <div class="upload-text" id="ui_upload_text">Ketuk untuk Mengambil Foto Bukti</div>
                     </div>
