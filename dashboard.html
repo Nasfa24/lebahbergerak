@@ -869,7 +869,7 @@
             <div class="rank-progress-wrap">
                 <div class="rank-progress-top">
                     <span id="rank_progress_text">Memuat progres binaan...</span>
-                    <span id="rank_progress_pct">0%</span>
+                    <span id="rank_progress_pct">&mdash;</span>
                 </div>
                 <div class="rank-bar-bg">
                     <div class="rank-bar-fill" id="rank_bar_fill"></div>
@@ -1371,6 +1371,12 @@
                 }
             } catch (err) {
                 console.error("Sync Error:", err);
+                // Jangan biarkan teks "Memuat..." dan tanda "—" menggantung:
+                // beri tahu pengguna datanya belum bisa diambil, beserta caranya.
+                const progTextGagal = document.getElementById('rank_progress_text');
+                const progPctGagal = document.getElementById('rank_progress_pct');
+                if (progTextGagal) progTextGagal.innerText = 'Progres binaan belum dapat dimuat';
+                if (progPctGagal) progPctGagal.innerText = '—';
                 Swal.fire({
                     toast: true,
                     position: 'top',
